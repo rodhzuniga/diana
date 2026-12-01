@@ -9,3 +9,5 @@ export const locations = [
   { name: '5 Poniente', address: 'Avenida 5 Poniente 803', reference: 'Zona Centro · C. P. 94100', phone: null, query: 'Cremería Diana Avenida 5 Poniente 803 Huatusco Veracruz' },
   { name: '1 Oriente', address: 'Calle 1 Oriente 358', reference: 'Zona Centro · C. P. 94100', phone: null, query: 'Cremería Diana Calle 1 Oriente 358 Huatusco Veracruz' },
 ];
+
+export const whatsapp = '522711124199';
