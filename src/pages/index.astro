@@ -106,6 +106,7 @@ import '../styles/global.css';
       dialog.addEventListener('click', e => { if (e.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close(); } });
       dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
       form.addEventListener('input', updateMessage);
+      form.addEventListener('change', () => { const box = message.parentElement!; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); });
       form.addEventListener('submit', async e => { e.preventDefault(); try { await navigator.clipboard.writeText(message.textContent ?? ''); status.textContent = 'Consulta copiada. Puedes compartirla con el equipo de Diana.'; } catch { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(message); selection?.removeAllRanges(); selection?.addRange(range); status.textContent = 'Seleccionamos tu consulta. Usa Copiar en tu dispositivo para guardarla.'; } });
     </script>
   </body>
