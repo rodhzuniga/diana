@@ -4,11 +4,14 @@
 Cremería contemporánea. Referencia física: rótulo rojo de tienda de barrio y fotografía de ingredientes sobre una mesa. Voz cercana, cotidiana, apetecible. Identidad provisional basada en la propuesta del usuario.
 
 ## Color
-Rojo profundo `oklch(0.465 0.157 16)` para marca y acciones (hover `oklch(0.36 0.124 16)`), tinta `oklch(0.25 0.024 27)` y papel crema cálido `oklch(0.975 0.016 85)`. Rosa pálido `oklch(0.945 0.032 22)` para fondos suaves.
+Cinco valores con un rol cada uno (tokens en `src/styles/global.css`, `:root`):
+- Rojo rótulo `oklch(0.465 0.157 16)`: marca y acciones (hover `oklch(0.36 0.124 16)`).
+- Leche `oklch(0.99 0.006 15)`: fondo, blanco con un toque rosado.
+- Jamón `oklch(0.93 0.04 15)`: segundo color, fondos suaves, círculo del hero y secciones.
+- Vino `oklch(0.24 0.045 12)`: tinta, franja superior, banda de categorías y pie.
+- Mostaza `oklch(0.84 0.12 88)`: único acento, solo en sello, banda, hovers y destello del mensaje.
 
-Acentos de mesa: mantequilla `oklch(0.93 0.08 92)` (círculo del hero, degradado de "Somos Diana", marquee y marca del pie), tomate `oklch(0.6 0.18 33)` (subrayado, estrellas, 2.ª sucursal) y albahaca `oklch(0.42 0.08 150)` (3.ª sucursal). Amarillo `oklch(0.88 0.11 87)` reservado al sello y a hovers.
-
-Tintes por categoría: jamones rosa `oklch(0.93 0.05 20)`, cremas mantequilla `oklch(0.95 0.07 92)`, embutidos salmón `oklch(0.91 0.06 42)`. Pie de página en tinta con texto crema. Los tokens viven en `src/styles/global.css` (`:root` y capa `theme`).
+Las categorías se distinguen por luminosidad, no por tono: jamones rosa claro, cremas blanco con borde, embutidos rosa fuerte. No se usan tomate, verde ni crema amarillento.
 
 ## Tipografía
 Bricolage Grotesque para titulares, Nunito Sans para lectura y Lobster Two exclusivamente en la marca provisional. Escala fluida, cuerpo de 16–17 px y títulos de hasta 96 px.
