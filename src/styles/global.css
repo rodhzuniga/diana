@@ -383,3 +383,12 @@
   .countdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding: 10px 20px; background: var(--yellow); color: var(--ink); font-size: 0.9rem; text-align: center; }
   .countdown strong { font-weight: 800; font-variant-numeric: tabular-nums; }
 }
+
+@layer theme {
+  .gone { display: none; min-height: 100dvh; place-items: center; padding: 32px; background: var(--ink); color: var(--paper); text-align: center; }
+  .gone-brand { font-family: 'Lobster Two', cursive; font-style: italic; font-weight: 700; font-size: 4rem; line-height: 1; color: var(--yellow); }
+  .gone h1 { margin-block: 16px; font-size: clamp(2rem, 5vw, 3rem); }
+  .gone p:last-child { max-width: 36ch; margin-inline: auto; opacity: .85; }
+  .expired body > :not(.gone) { display: none !important; }
+  .expired .gone { display: grid; }
+}
