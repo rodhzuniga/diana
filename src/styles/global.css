@@ -329,7 +329,7 @@
   .product-copy h3 { color: var(--red-dark); }
   .image-action { transition: background 200ms, color 200ms, transform 300ms; }
   .product-card:hover .image-action { background: var(--red); color: var(--white); transform: rotate(-12deg) scale(1.1); }
-    .location-card { border-top: 5px solid var(--accent, var(--red)); transition: transform 300ms, box-shadow 300ms; }
+    .location-card { transition: transform 300ms, box-shadow 300ms; }
   .pin-box { color: var(--accent, var(--red)); background: color-mix(in oklch, var(--accent, var(--red)) 12%, white); }
   .contact { background: radial-gradient(circle at 88% 8%, oklch(0.58 0.17 24), transparent 45%), linear-gradient(135deg, var(--red-dark), var(--red)); }
   .contact-flower { color: oklch(0.56 0.15 20); }
@@ -377,4 +377,9 @@
   @keyframes flash { from { background: var(--yellow); } }
   @keyframes pop-in { from { opacity: 0; translate: 0 6px; } }
   @keyframes marquee { to { transform: translateX(-33.333%); } }
+}
+
+@layer theme {
+  .countdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding: 10px 20px; background: var(--yellow); color: var(--ink); font-size: 0.9rem; text-align: center; }
+  .countdown strong { font-weight: 800; font-variant-numeric: tabular-nums; }
 }

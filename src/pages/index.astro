@@ -19,6 +19,7 @@ import '../styles/global.css';
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="countdown" role="status"><span>Este sitio de demostración desaparecerá en</span> <strong id="countdown" data-until="2026-12-07T23:59:59-06:00">--</strong></div>
     <div class="topline"><span>De Huatusco, para tu mesa.</span><span class="topline-location"><Icon name="pin" size={15} /> Huatusco, Veracruz</span></div>
     <header class="header">
       <a href="#inicio" class="brand" aria-label="Cremería Diana, inicio"><span class="brand-small">CREMERÍA Y SALCHICHONERÍA</span><span class="brand-name">Diana<span class="brand-flower" aria-hidden="true">✳</span></span></a>
@@ -105,6 +106,16 @@ import '../styles/global.css';
       document.querySelector('.dialog-close')!.addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', e => { if (e.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close(); } });
       dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+      const cd = document.querySelector<HTMLElement>('#countdown')!;
+      const end = Date.parse(cd.dataset.until!);
+      function tick() {
+        const left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { cd.parentElement!.textContent = 'Este sitio ya no está disponible.'; return false; }
+        const pad = (n: number) => String(n).padStart(2, '0');
+        cd.textContent = `${Math.floor(left / 86400)} d ${pad(Math.floor(left % 86400 / 3600))} h ${pad(Math.floor(left % 3600 / 60))} m ${pad(left % 60)} s`;
+        return true;
+      }
+      if (tick()) { const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000); }
       form.addEventListener('input', updateMessage);
       form.addEventListener('change', () => { const box = message.parentElement!; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); });
       form.addEventListener('submit', async e => { e.preventDefault(); try { await navigator.clipboard.writeText(message.textContent ?? ''); status.textContent = 'Consulta copiada. Puedes compartirla con el equipo de Diana.'; } catch { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(message); selection?.removeAllRanges(); selection?.addRange(range); status.textContent = 'Seleccionamos tu consulta. Usa Copiar en tu dispositivo para guardarla.'; } });

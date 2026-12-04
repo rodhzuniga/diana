@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-12-04T16:39:09.778Z",
+        "reason": "Subrayado a mano del titular del hero (trazo intencional de marca, no es una tarjeta); revisado al triar el hallazgo L145"
+      }
+    ]
+  }
+}
